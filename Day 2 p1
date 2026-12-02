@@ -1,0 +1,35 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class Day2 {
+    public static void main(String[] args) {
+        String roy = "roygbv";
+        try {
+            File file = new File("Day2Input.txt");
+            Scanner reader = new Scanner(file);
+            String input = reader.nextLine();
+            System.out.println(input);
+            String[] inar = input.split("(?!^)");
+            String cur = "r";
+            int total = 0;
+            for (String a:inar){
+                int curat = roy.indexOf(cur);
+                int wantat = roy.indexOf(a);
+                if(curat>=wantat){
+                    total += 6-(curat-wantat);
+                    //System.out.println("l"+(7-(curat-wantat)));
+                }else{
+                    total += wantat-curat;
+                    //System.out.println(wantat-curat);
+                }
+                //System.out.println(total);
+                cur = a;
+            }
+            System.out.println(total);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+}
