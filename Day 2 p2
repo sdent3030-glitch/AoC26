@@ -1,0 +1,41 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.Scanner;
+
+public class Day2 {
+    public static void main(String[] args) {
+        String roy = "roygbv";//rvbgyo
+        try {
+            int total = 0;
+            File file = new File("Day2Input.txt");
+            Scanner reader = new Scanner(file);
+            String input = reader.nextLine();
+            String[] inar = input.split("(?!^)");
+            Arrays.sort(inar);
+
+            total = input.length()*6;
+            total -= 5;
+            if(!input.contains("o")) {
+                total++;
+                if (!input.contains("y")) {
+                    total++;
+                    if (!input.contains("g")) {
+                        total++;
+                        if (!input.contains("b")) {
+                            total++;
+                            if (!input.contains("v")) {
+                                total++;
+                            }
+                        }
+                    }
+                }
+            }
+            System.out.println(total);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
